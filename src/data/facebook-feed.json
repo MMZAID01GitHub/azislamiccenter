@@ -1,18 +1,29 @@
 [
   {
     "id": "1",
-    "date": "2026-05-30",
-    "title": "Community Iftar & Family Night",
-    "body": "Join us for a community iftar and family night at the center. All are welcome — food will be provided.",
-    "image": "./events/bbq.jpg",
+    "date": "2 hours ago",
+    "title": "Friday Jumu'ah Reminder",
+    "body": "Assalamu Alaikum! Join us today for Jumu'ah at 1:30 PM. Come early for a good spot! Limited capacity due to safety protocols.",
+    "icon": "🕌",
+    "image": "./events/dhikr.png",
     "link": "https://www.facebook.com/AlzahrahIslamicCenterKYUS/posts/1"
   },
   {
     "id": "2",
-    "date": "2026-05-10",
-    "title": "Weekly Lecture Series",
-    "body": "Our weekly lecture series continues every Wednesday after Maghrib. Tonight's topic: The Spirit of Community.",
+    "date": "Yesterday",
+    "title": "Qur'an Study Circle",
+    "body": "Next week's Qur'an study will focus on Surah Al-Kahf. We'll explore the story of the Cave and its spiritual lessons. See you at 7 PM on Wednesday!",
+    "icon": "📖",
     "image": "./events/dhikr.png",
     "link": "https://www.facebook.com/AlzahrahIslamicCenterKYUS/posts/2"
+  },
+  {
+    "id": "3",
+    "date": "3 days ago",
+    "title": "Community Iftaar Event",
+    "body": "Mark your calendars! Community Iftaar will be held this Friday. Volunteers needed for setup and food preparation. Join us in serving the community!",
+    "icon": "🍽️",
+    "image": "./events/bbq.jpg",
+    "link": "https://www.facebook.com/AlzahrahIslamicCenterKYUS/posts/3"
   }
 ]

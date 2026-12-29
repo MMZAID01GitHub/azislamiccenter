@@ -1,4 +1,5 @@
 import ReactMarkdown from 'react-markdown'
+import WhatsAppSection from './WhatsAppSection'
 
 export default function ContentSection(props) {
   return (<>
@@ -27,6 +28,14 @@ export default function ContentSection(props) {
         </div>
       </div>
     ))}
+    {/* WhatsApp Channel on Events Page */}
+    <div style={{ maxWidth: 960, margin: "40px auto 60px", padding: "0 20px" }}>
+      <div style={{ textAlign: "center", marginBottom: 30 }}>
+        <h2 style={{ fontSize: 28, fontWeight: 900, color: "#1a3a2a", margin: "0 0 12px" }}>Stay Updated</h2>
+        <p style={{ fontSize: 14, color: "#999", margin: 0, letterSpacing: 1, textTransform: "uppercase", fontWeight: 600 }}>Get Event Notifications</p>
+      </div>
+      <WhatsAppSection data={props.data} />
+    </div>
     </>
   )
 }

@@ -1,5 +1,6 @@
 import PrayerTimes from './PrayerTimes';
 import FacebookSection from './FacebookSection';
+import WhatsAppSection from './WhatsAppSection';
 import About from './About';
 import DonationSection from './DonationSection';
 import Footer from './Footer';
@@ -53,6 +54,10 @@ const themeStyles = `
   .home-theme-wrap #FacebookSection h2 {
     color: ${MOSQUE_GREEN} !important;
   }
+  /* WhatsApp */
+  .home-theme-wrap #WhatsAppSection {
+    width: 100%;
+  }
   @media (max-width: 600px) {
     .home-theme-wrap #donate { border-radius: 12px; padding: 28px 20px !important; }
     .home-theme-wrap #FacebookSection { padding: 20px 16px; border-radius: 12px; }
@@ -88,6 +93,12 @@ export default function HomeTheme({ data }) {
       <div style={{ maxWidth: 960, margin: "0 auto", padding: "0 20px" }}>
         <SectionDivider label="Social Media" />
         <FacebookSection data={data} />
+      </div>
+
+      {/* WhatsApp Channel */}
+      <div style={{ maxWidth: 960, margin: "0 auto", padding: "0 20px" }}>
+        <SectionDivider label="Stay Connected" />
+        <WhatsAppSection data={data} />
       </div>
 
       {/* About */}

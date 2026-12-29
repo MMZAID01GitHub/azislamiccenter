@@ -4,41 +4,12 @@ import HeroText from './HeroText'
 import OtherBanners from './OtherBanners'
 import ReactGA from "react-ga";
 
-// Helper — uses the OneSignal v16 deferred queue (loaded via CDN in index.html)
-function requestOneSignalPermission() {
-  try {
-    window.OneSignalDeferred = window.OneSignalDeferred || [];
-    window.OneSignalDeferred.push(async function(OneSignal) {
-      await OneSignal.Notifications.requestPermission();
-    });
-  } catch (e) {
-    console.warn("OneSignal permission request failed:", e);
-  }
-}
-
 class Navigation extends Component {
 
   constructor(props) {
     super(props);
-    this.state = {
-      ...this.props.data,
-      showBanner: this.props.showBanner,
-      notifSubscribed: false,
-    };
-  }
-
-  componentDidMount() {
-    // Listen for subscription changes so the button updates live
-    try {
-      if (window.OneSignal?.User?.PushSubscription) {
-        window.OneSignal.User.PushSubscription.addEventListener("change", (event) => {
-          this.setState({ notifSubscribed: !!event?.current?.isSubscribed });
-        });
-        // Check current state
-        const isSubscribed = window.OneSignal.User.PushSubscription.optedIn;
-        if (isSubscribed) this.setState({ notifSubscribed: true });
-      }
-    } catch (_) {}
+    this.state = this.props.data;
+    this.state.showBanner = this.props.showBanner;
   }
 
   useAnalyticsEventTracker = (category="Blog category") => {
@@ -171,42 +142,6 @@ class Navigation extends Component {
                   </li>
                 );
               })}
-
-              {/* OneSignal — Get Notified bell button */}
-              <li>
-                {this.state.notifSubscribed ? (
-                  <span style={{
-                    display: "flex", alignItems: "center", gap: 5,
-                    background: "rgba(34,197,94,0.15)",
-                    border: "1px solid rgba(34,197,94,0.4)",
-                    color: "#4ade80",
-                    fontWeight: 700, fontSize: 13,
-                    padding: "6px 14px", borderRadius: 100,
-                    whiteSpace: "nowrap",
-                  }}>
-                    ✅ Subscribed
-                  </span>
-                ) : (
-                  <button
-                    onClick={requestOneSignalPermission}
-                    title="Get instant event notifications on this device — no account needed"
-                    style={{
-                      background: "rgba(201,168,76,0.18)",
-                      border: "1px solid rgba(201,168,76,0.5)",
-                      color: "#c9a84c",
-                      fontWeight: 700, fontSize: 13,
-                      padding: "6px 14px", borderRadius: 100,
-                      cursor: "pointer", whiteSpace: "nowrap",
-                      display: "flex", alignItems: "center", gap: 5,
-                      transition: "all 0.15s ease",
-                    }}
-                    onMouseEnter={e => { e.currentTarget.style.background = "rgba(201,168,76,0.32)"; }}
-                    onMouseLeave={e => { e.currentTarget.style.background = "rgba(201,168,76,0.18)"; }}
-                  >
-                    🔔 Get Notified
-                  </button>
-                )}
-              </li>
             </ul>
 
           </div>

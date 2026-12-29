@@ -1,29 +1,23 @@
 import { useState } from "react";
-import feed from "../data/facebook-feed.json";
 
 const YOUTUBE_URL = "https://www.youtube.com/@al-zahrahislamiccenterkyus";
 
 export default function FacebookSection(props) {
   const [tab, setTab] = useState("facebook");
-  const [iframeError, setIframeError] = useState(false);
   const data = props?.data || {};
   const fb = data.facebook || {};
 
-  // Plugin iframe URL (can be the full plugins/page.php URL) or fallback
-  const fbPluginUrl = fb.url || "https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FAlzaharah%2F&tabs=timeline&width=500&height=500&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true";
+  // Plugin iframe URL
+  const fbPluginUrl = fb.url || "https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FAlzahrahIslamicCenterKYUS%2F&tabs=timeline&width=500&height=500&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true";
 
-  // Try to derive the public page URL to use for the Follow link. Fallback to a sane default.
+  // Derive the public page URL for the Follow link
   let pageHref = fb.link || fb.page || "";
   try {
     const parsed = new URL(fbPluginUrl);
     const hrefParam = parsed.searchParams.get('href');
     if (hrefParam) pageHref = decodeURIComponent(hrefParam);
-  } catch (e) {
-    // ignore URL parsing errors and use provided page/link or fallback below
-  }
-  if (!pageHref) {
-    pageHref = "https://www.facebook.com/Alzaharah/";
-  }
+  } catch (e) {}
+  if (!pageHref) pageHref = "https://www.facebook.com/AlzahrahIslamicCenterKYUS/";
 
   const displayName = data.name || 'Al Zahrah Islamic Center';
 
@@ -61,21 +55,6 @@ export default function FacebookSection(props) {
           </svg>
           YouTube
         </button>
-
-        {/* Public updates (fallback) tab */}
-        <button onClick={() => setTab("public")} style={{
-          display: "flex", alignItems: "center", gap: 8,
-          background: tab === "public" ? "#0f766e" : "rgba(0,0,0,0.06)",
-          color: tab === "public" ? "#fff" : "#555",
-          padding: "8px 18px", borderRadius: 100,
-          fontWeight: 700, fontSize: 14, border: "none", cursor: "pointer",
-          transition: "all 0.2s"
-        }}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 14h-2v-2h2v2zm0-4h-2V6h2v6z"/>
-          </svg>
-          Public updates
-        </button>
       </div>
 
       {/* Facebook panel */}
@@ -99,58 +78,14 @@ export default function FacebookSection(props) {
             </a>
           </div>
           <div style={{ display: "flex", justifyContent: "center", padding: "20px 0 8px" }}>
-            {!iframeError ? (
-              <iframe
-                src={fbPluginUrl}
-                width="370" height="500"
-                style={{ border: "none", overflow: "hidden", maxWidth: "100%" }}
-                scrolling="no" frameBorder="0" allowFullScreen={true}
-                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                title={`${displayName} Facebook Page`}
-                onError={() => setIframeError(true)}
-              />
-            ) : (
-              <div style={{ maxWidth: 780, padding: 20 }}>
-                <h3 style={{ marginTop: 0 }}>Public updates from {displayName}</h3>
-                <p style={{ color: "#666" }}>We couldn't load the Facebook widget — here's a summary of recent public posts for visitors without Facebook.</p>
-                <div style={{ display: "grid", gap: 12, marginTop: 12 }}>
-                  {feed.map(item => (
-                    <a key={item.id} href={item.link} target="_blank" rel="noreferrer" style={{ display: "block", textDecoration: "none", color: "inherit", border: "1px solid #eee", padding: 12, borderRadius: 8 }}>
-                      <div style={{ display: "flex", gap: 12 }}>
-                        {item.image && <img src={item.image} alt="" style={{ width: 92, height: 64, objectFit: "cover", borderRadius: 6 }} />}
-                        <div>
-                          <div style={{ fontSize: 13, color: "#999" }}>{item.date}</div>
-                          <div style={{ fontWeight: 800, marginTop: 6 }}>{item.title}</div>
-                          <div style={{ color: "#444", marginTop: 6 }}>{item.body}</div>
-                        </div>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Public updates panel (explicit tab) */}
-      {tab === "public" && (
-        <div style={{ background: "#fff", borderRadius: 16, overflow: "hidden", padding: 20 }}>
-          <h3 style={{ marginTop: 0 }}>Public updates from {displayName}</h3>
-          <p style={{ color: "#666" }}>If you don't have Facebook, you can still read recent public posts here.</p>
-          <div style={{ display: "grid", gap: 12, marginTop: 12 }}>
-            {feed.map(item => (
-              <a key={item.id} href={item.link} target="_blank" rel="noreferrer" style={{ display: "block", textDecoration: "none", color: "inherit", border: "1px solid #eee", padding: 12, borderRadius: 8 }}>
-                <div style={{ display: "flex", gap: 12 }}>
-                  {item.image && <img src={item.image} alt="" style={{ width: 92, height: 64, objectFit: "cover", borderRadius: 6 }} />}
-                  <div>
-                    <div style={{ fontSize: 13, color: "#999" }}>{item.date}</div>
-                    <div style={{ fontWeight: 800, marginTop: 6 }}>{item.title}</div>
-                    <div style={{ color: "#444", marginTop: 6 }}>{item.body}</div>
-                  </div>
-                </div>
-              </a>
-            ))}
+            <iframe
+              src={fbPluginUrl}
+              width="370" height="500"
+              style={{ border: "none", overflow: "hidden", maxWidth: "100%" }}
+              scrolling="no" frameBorder="0" allowFullScreen={true}
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+              title={`${displayName} Facebook Page`}
+            />
           </div>
         </div>
       )}

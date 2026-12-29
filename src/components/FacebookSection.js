@@ -1,6 +1,18 @@
 import { useState } from "react";
 
 const YOUTUBE_URL = "https://www.youtube.com/@al-zahrahislamiccenterkyus";
+const INSTAGRAM_URL = "https://www.instagram.com/alzahrahislamiccenterorg/";
+const INSTAGRAM_GRADIENT = "linear-gradient(45deg, #f09433, #dc2743, #bc1888)";
+
+function InstagramIcon({ size }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="5" />
+      <circle cx="12" cy="12" r="4.5" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+    </svg>
+  );
+}
 
 export default function FacebookSection(props) {
   const [tab, setTab] = useState("facebook");
@@ -55,7 +67,50 @@ export default function FacebookSection(props) {
           </svg>
           YouTube
         </button>
+
+        {/* Instagram tab */}
+        <button onClick={() => setTab("instagram")} style={{
+          display: "flex", alignItems: "center", gap: 8,
+          background: tab === "instagram" ? INSTAGRAM_GRADIENT : "rgba(0,0,0,0.06)",
+          color: tab === "instagram" ? "#fff" : "#555",
+          padding: "8px 18px", borderRadius: 100,
+          fontWeight: 700, fontSize: 14, border: "none", cursor: "pointer",
+          transition: "all 0.2s"
+        }}>
+          <InstagramIcon size={18} />
+          Instagram
+        </button>
       </div>
+
+      {/* Instagram panel */}
+      {tab === "instagram" && (
+        <div style={{ background: "#fff", borderRadius: 16, overflow: "hidden" }}>
+          <div style={{
+            background: INSTAGRAM_GRADIENT, padding: "14px 20px",
+            display: "flex", alignItems: "center", gap: 10, color: "#fff"
+          }}>
+            <InstagramIcon size={22} />
+            <span style={{ fontWeight: 700, fontSize: 15 }}>{displayName}</span>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", padding: "20px 12px", gap: 16 }}>
+            <iframe
+              src={`${INSTAGRAM_URL}embed/`}
+              width="400" height="500"
+              style={{ border: "none", maxWidth: "100%" }}
+              title={`${displayName} Instagram Page`}
+            />
+            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer"
+              style={{
+                display: "inline-flex", alignItems: "center", gap: 10,
+                background: INSTAGRAM_GRADIENT, color: "#fff", fontWeight: 700,
+                fontSize: 15, padding: "12px 28px", borderRadius: 100, textDecoration: "none"
+              }}>
+              <InstagramIcon size={18} />
+              Follow on Instagram
+            </a>
+          </div>
+        </div>
+      )}
 
       {/* Facebook panel */}
       {tab === "facebook" && (

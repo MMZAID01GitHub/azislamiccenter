@@ -69,7 +69,7 @@ branding:
   primary_color: "#3d6e41"
   larger_logo: true
 team:
-  - name: Haj Haider Abu Rasheed
+  - name: Hajj Haider Abu Rasheed
     role: President
     image_url: "https://ui-avatars.com/api/?name=H+R"
     number: "(502) 224-2525"
@@ -81,7 +81,7 @@ contact:
   addresses:
     - 4010 Bishop Lane Louisville, KY 40218, United States
   phone_numbers:
-    - name: Haj Haider Abu Rasheed
+    - name: Hajj Haider Abu Rasheed
       number: "+15022242525"
   email_addresses:
       address: contact@azky.org
